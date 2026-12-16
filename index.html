@@ -144,11 +144,15 @@ body.mesa .arena.n2 .player:first-child.shake{animation:shakeFlip .4s ease}
   text-shadow:0 0 16px var(--c); pointer-events:none; animation:floatUp 1s ease-out forwards; z-index:2;
 }
 @keyframes floatUp{0%{opacity:0; transform:translate(-50%,14px) scale(.7)}18%{opacity:1}100%{opacity:0; transform:translate(-50%,-58px) scale(1.15)}}
-.pips{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; padding:2px 0}
-.pip{width:13px; height:13px; transform:rotate(45deg); border:1.5px solid color-mix(in srgb,var(--c) 65%, #fff 0%); border-radius:3px; background:rgba(255,255,255,.04); transition:all .35s ease}
-.pip.on{background:linear-gradient(135deg,var(--c2),var(--c)); border-color:#fff; box-shadow:0 0 12px var(--c)}
-.pip.next{animation:pipNext 1.4s ease-in-out infinite}
-@keyframes pipNext{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 12px var(--c)}}
+.barra{display:flex; gap:5px; width:100%; max-width:520px; padding:4px 2px}
+.seg{flex:1; height:30px; transform:skewX(-16deg); border:1.5px solid color-mix(in srgb,var(--c) 60%, transparent); border-radius:5px;
+  background:rgba(255,255,255,.04); transition:all .35s ease; position:relative; overflow:hidden}
+.seg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 55%)}
+.seg.on{background:linear-gradient(180deg,var(--c2),var(--c)); border-color:#fff; box-shadow:0 0 16px color-mix(in srgb,var(--c) 75%, transparent)}
+.seg.ultimo{animation:segPop .55s cubic-bezier(.2,1.6,.35,1)}
+@keyframes segPop{0%{transform:skewX(-16deg) scaleY(.4); filter:brightness(2.2)}100%{transform:skewX(-16deg) scaleY(1); filter:brightness(1)}}
+.seg.next{border-color:var(--c2); animation:segNext 1.4s ease-in-out infinite}
+@keyframes segNext{0%,100%{box-shadow:inset 0 0 0 rgba(0,0,0,0)}50%{box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 80%, transparent), 0 0 10px color-mix(in srgb,var(--c) 55%, transparent)}}
 
 .p-actions{display:flex; gap:8px; width:100%; align-items:stretch}
 .btn{
@@ -275,7 +279,7 @@ footer{
   .domain-dot{width:18px;height:18px}
   .domains{gap:6px}
   .score-wrap{min-height:0}
-  .pip{width:11px;height:11px}
+  .seg{height:24px}
   .btn{min-height:44px; padding:9px}
   .chip{min-height:34px; font-size:11px; padding:6px 4px}
   .meta-line{padding-bottom:6px; font-size:10.5px}
@@ -471,7 +475,7 @@ function render(){
     const d = DOMAINS.find(x=>x.id===j.dominio) || DOMAINS[0];
     const mp = j.pontos === meta()-1;
     const pips = Array.from({length:meta()},(_,k)=>
-      `<span class="pip ${k<j.pontos?"on":k===j.pontos?"next":""}"></span>`).join("");
+      `<span class="seg ${k<j.pontos?"on":""} ${k===j.pontos?"next":""}"></span>`).join("");
     return `<article class="player ${j.pontos===maior&&maior>0?"leader":""} ${mp?"match-point":""}" data-i="${i}"
         style="--c:${d.c};--c2:${d.c2}">
       <div class="mp-tag">MATCH POINT</div>
@@ -485,7 +489,7 @@ function render(){
           style="background:radial-gradient(circle at 35% 30%, ${x.c2}, ${x.c} 70%); color:${x.c}"></button>`).join("")}
       </div>
       <div class="score-wrap"><div class="score" id="score-${i}">${j.pontos}</div></div>
-      <div class="pips" aria-hidden="true">${pips}</div>
+      <div class="barra" aria-hidden="true">${pips}</div>
       <div class="p-actions">
         <button class="btn minus" data-menos="${i}" aria-label="Tirar ponto de ${escapeHtml(j.nome)}">−</button>
         <button class="btn plus" data-mais="${i}">+1 PONTO</button>
@@ -570,6 +574,8 @@ function animarPonto(i, delta){
   card.classList.add(delta>0?"flash":"shake");
   if(score){ score.classList.remove("pop"); void score.offsetWidth; score.classList.add("pop"); }
   if(delta>0){
+    const segs=card.querySelectorAll(".seg.on");
+    if(segs.length) segs[segs.length-1].classList.add("ultimo");
     const f=document.createElement("div"); f.className="float-plus"; f.textContent="+1";
     card.querySelector(".score-wrap").appendChild(f);
     setTimeout(()=>f.remove(),1050);

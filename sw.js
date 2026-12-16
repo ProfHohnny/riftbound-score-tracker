@@ -1,5 +1,5 @@
 /* Placar Riftbound — cache offline simples */
-const CACHE = "riftbound-placar-v1";
+const CACHE = "riftbound-placar-v2";
 const ARQUIVOS = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
