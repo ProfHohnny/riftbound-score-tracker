@@ -2,6 +2,11 @@
 
 Tracker de pontuação pra jogar Riftbound na mesa, sem dado rolando pra debaixo do sofá.
 
+Visual de **máquina hextech** — placas douradas, cristal azul, runas e
+destruição do Nexus no fim da partida, com VITÓRIA de um lado e DERROTA
+do outro. As imagens são decoração gerada para o projeto; placar, nomes
+e regras são código. Nenhum asset da Riot é usado.
+
 **Usar agora:** https://profhohnny.github.io/riftbound-score-tracker/
 
 ## Modos
@@ -22,7 +27,7 @@ Tracker de pontuação pra jogar Riftbound na mesa, sem dado rolando pra debaixo
 - Nome editável e cor por **domínio** (Fury, Calm, Mind, Body, Chaos, Order) pra cada jogador ou time
 - **Modo mesa**: no 1v1 e no 2v2, o placar de cima gira 180° pra ficar de frente pro oponente
 - Coroas de partidas vencidas, histórico com **desfazer**, sorteio de quem começa e cronômetro
-- Som sintetizado, vibração no celular, tela cheia e tela sempre acordada durante a partida
+- Efeitos com física (springs, partículas e fragmentos de cristal em imagem), som sintetizado, vibração no celular, tela cheia e tela sempre acordada durante a partida
 - Salva tudo no aparelho e funciona **offline** depois da primeira abertura (dá pra instalar como app)
 
 ## Atalhos de teclado

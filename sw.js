@@ -1,6 +1,16 @@
-/* Placar Riftbound — cache offline simples */
-const CACHE = "riftbound-placar-v2";
-const ARQUIVOS = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest"];
+/* Placar Riftbound — cache offline da máquina hextech */
+const CACHE = "riftbound-placar-v3-hextech";
+const ARQUIVOS = [
+  "./", "./index.html", "./icon.svg", "./manifest.webmanifest",
+  "./assets/hextech.css", "./assets/hextech-fx.js",
+  "./assets/moldura-placas.svg", "./assets/nucleo-cristal.svg",
+  "./assets/viga-central.svg", "./assets/textura-fundo.svg",
+  "./assets/placa-nome.svg", "./assets/raios-dourados.svg",
+  "./assets/emblema-alado.svg",
+  "./assets/fragmento-cristal-1.svg", "./assets/fragmento-cristal-2.svg",
+  "./assets/fragmento-cristal-3.svg", "./assets/fragmento-cristal-4.svg",
+  "./assets/fragmento-cristal-5.svg", "./assets/fragmento-cristal-6.svg"
+];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
