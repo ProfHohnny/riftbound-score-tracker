@@ -1,9 +1,9 @@
 /* Placar Riftbound — cache offline da máquina hextech */
-const CACHE = "riftbound-placar-v4-imagem-aprovada";
+const CACHE = "riftbound-placar-v5-cristal-alado";
 const ARQUIVOS = [
   "./", "./index.html", "./icon.svg", "./manifest.webmanifest",
   "./assets/hextech.css", "./assets/hextech-fx.js",
-  "./assets/moldura-placas.svg", "./assets/nucleo-cristal.svg",
+  "./assets/moldura-placas.svg", "./assets/nucleo-cristal.svg", "./assets/cristal-alado.svg",
   "./assets/viga-central.svg", "./assets/textura-fundo.svg",
   "./assets/placa-nome.svg", "./assets/raios-dourados.svg",
   "./assets/emblema-alado.svg",

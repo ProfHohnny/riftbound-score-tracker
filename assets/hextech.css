@@ -375,3 +375,19 @@ main{flex:1;min-height:0;padding:0}
 .hex-final .sign{font-size:clamp(24px,9.5cqw,68px)}
 .final-actions{place-items:center;padding:18px}
 body.final-active .dica{opacity:0}
+/* cristal com asas (17/12/2026): peca central de cada metade, numero em codigo por cima */
+.hex-core{width:min(80cqw,380px,96cqh);aspect-ratio:880/423}
+.arena.n3 .hex-core{width:min(72cqw,300px,88cqh)}
+.arena.n4 .hex-core{width:min(94cqw,300px,88cqh)}
+.hex-core .crystal{object-fit:contain}
+.core-rays{position:absolute;left:50%;top:50%;width:118%;aspect-ratio:1;pointer-events:none;opacity:.3;
+  transform:translate(-50%,-50%);mix-blend-mode:screen;will-change:transform,opacity;
+  -webkit-mask-image:radial-gradient(circle,#000 40%,transparent 68%);mask-image:radial-gradient(circle,#000 40%,transparent 68%)}
+.rune-ring{inset:auto;left:calc(50% - 17cqw);top:calc(50% - 17cqw);width:34cqw;height:34cqw;max-width:150px;max-height:150px}
+.arena.n3 .rune-ring,.arena.n4 .rune-ring{left:calc(50% - 14cqw);top:calc(50% - 14cqw);width:28cqw;height:28cqw}
+.cracks{inset:auto;left:calc(50% - 19cqw);top:calc(50% - 19cqw);width:38cqw;height:38cqw;max-width:170px;max-height:170px}
+.score{font-size:min(25cqh,98px);text-shadow:0 0 6px #dff4ff,0 0 26px rgba(60,180,255,1),0 0 54px rgba(30,130,255,.8),0 4px 14px rgba(0,0,0,.9)}
+.arena.n3 .score,.arena.n4 .score{font-size:min(23cqh,80px)}
+@media(max-height:560px){.hex-core{width:min(80cqw,380px,92cqh)}}
+.beam{opacity:var(--beam-opacity,1)}
+body.final-active .beam{pointer-events:none}

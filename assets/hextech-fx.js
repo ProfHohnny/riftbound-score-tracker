@@ -177,9 +177,9 @@ window.HexFX = (() => {
       st.pips=st.pips.slice(0,meta);
       st.match=placares[i]===meta-1 && !finalActive;
       (els.chips||[]).forEach(ch=>{
-        const chave=i+":"+ch.tipo;
-        if(!chipStates.has(chave)) chipStates.set(chave,{esc:spring(1,260,15),brilho:spring(0,90,14)});
-        chips.push({el:ch.el,tipo:ch.tipo,jogador:i,...chipStates.get(chave)});
+        if(chips.some(c=>c.el===ch.el)) return;
+        if(!chipStates.has(ch.tipo)) chipStates.set(ch.tipo,{esc:spring(1,260,15),brilho:spring(0,90,14)});
+        chips.push({el:ch.el,tipo:ch.tipo,...chipStates.get(ch.tipo)});
       });
     });
   }
@@ -350,6 +350,10 @@ window.HexFX = (() => {
     st.anguloRunas=(st.anguloRunas+st.velRunas*dt)%360;
     els.anel.style.transform=`rotate(${st.anguloRunas}deg)`;
     els.anel.style.opacity=.5+pulso*.45+st.brilho.x*.3;
+    if(els.raiosCore&&!st.morto){
+      els.raiosCore.style.transform=`translate(-50%,-50%) rotate(${relogio*(st.match?14:5)}deg) scale(${1+st.brilho.x*.12+pulso*.06})`;
+      els.raiosCore.style.opacity=reduzido?.22:.3+pulso*.3+st.brilho.x*.4+(st.venceu?.25:0);
+    }
     st.mpOp=lerp(st.mpOp,st.match?1:0,1-Math.exp(-10*dt));
     els.matchEl.style.opacity=st.mpOp;
     els.matchEl.style.transform=`scale(${(.7+.3*easeOutCubic(st.mpOp))*(1+pulso*.07)})`;
@@ -367,14 +371,15 @@ window.HexFX = (() => {
   function anima(atraso,dur,ease,fn,token=finalToken){
     tweens.push({inicio:tempoReal+atraso,dur,ease,fn,token});
   }
-  function depois(ms,fn,token=finalToken){
-    const id=setTimeout(()=>{timeouts.delete(id);if(token===finalToken) fn();},ms);
-    timeouts.add(id);return id;
+  function depois(ms,fn,token=-1){
+    const id=setTimeout(()=>{timeouts.delete(id);if(token<0||token===finalToken) fn();},ms);
+    if(token>=0) timeouts.add(id);
+    return id;
   }
   function passoTweens(){
     for(let i=tweens.length-1;i>=0;i--){
       const tw=tweens[i];
-      if(tw.token!==finalToken){tweens.splice(i,1);continue;}
+      if(tw.token>=0&&tw.token!==finalToken){tweens.splice(i,1);continue;}
       const p=(tempoReal-tw.inicio)/tw.dur;
       if(p<0) continue;
       tw.fn(tw.ease(clamp(p,0,1)),clamp(p,0,1));
@@ -426,7 +431,7 @@ window.HexFX = (() => {
     const st=estado(i),els=players[i];if(!els) return;
     const c=centroDe(els.nucleo);
     st.match=placar===meta-1&&!finalActive;
-    const chip=chips.find(x=>x.jogador===i&&x.tipo===tipo);
+    const chip=chips.find(x=>x.tipo===tipo);
     if(chip){chip.esc.impulso(-3.2);chip.brilho.x=1;depois(70,()=>chip.esc.impulso(3.6),-1);}
     if(delta>0){
       const pip=st.pips[placar-1];

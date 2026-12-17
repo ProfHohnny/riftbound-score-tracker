@@ -117,3 +117,25 @@ Estilhaços triangulares de canvas removidos a pedido do Hohnny (cara de efeito 
 ## Correção 17/12/2026 — igual à imagem aprovada
 
 A primeira integração no app real divergiu do protótipo aprovado: header/modos/footer comiam a altura, cada jogador tinha botão dourado "+1 PONTO", chips próprios e bolinhas de domínio, e no celular o cristal/número sumia atrás dos botões. Correção: composição idêntica à imagem — tela cheia, moldura em cada metade, placa de nome sobre a borda, cristal+numero no centro, pips de cristal azul abaixo, placa MATCH POINT, viga central pesada com os 3 chips de aço (Conquistar/Manter/Efeito) que armam o tipo do ponto, toque na metade direita pontua e na esquerda tira. Modos, cronômetro, histórico e demais controles vivem no painel do menu; desfazer e som ficam flutuantes nos cantos. Testado em 360×640, 360×700, 390×844 e desktop, nos 4 modos e em partida completa até a vitória.
+
+## Cristal alado + animações dos dois lados (17/12/2026)
+Feedback do Hohnny: animações do lado dele ainda antigas e pedido de
+cristal com asas recortado com efeitos, bem parecido com o do LoL.
+- Causa das animações fracas: `depois()`/`anima()` com token -1 nunca
+  executavam (token só rodava se igual ao da tela final), então a
+  segunda fase do pop (onda, faíscas, brilho, placa), o rebound dos
+  chips, o "+1" flutuante e o som de match point nunca aconteciam —
+  sobrava só o agachamento inicial. Corrigido: token -1 sempre roda.
+  Chips também eram duplicados por jogador e o spring de um lado
+  sobrescrevia o do outro; agora são únicos. Medido: pop ~0,19 de
+  escala dos dois lados.
+- Cristal alado: imagem decorativa gerada (cristal azul com asas
+  douradas mecânicas, sem asset da Riot), fundo preto recortado por
+  luminância sem halo, WebP 880×423 ~178 KB embutido em
+  `assets/cristal-alado.svg`. É a peça central de cada metade, com
+  raios dourados girando atrás, glow pulsante, brasas subindo e
+  brilho reagindo ao pontuar/match point. Número em código por cima.
+- Viga central agora esmaece de verdade na tela final (a variável
+  --beam-opacity não era aplicada no elemento novo).
+- Cache do PWA: v5-cristal-alado. Testado em 360×640, 360×700,
+  390×844 e desktop, 4 modos, pontuando dos dois lados até a vitória.

@@ -205,7 +205,8 @@ function render(){
         <div class="score-wrap">
           <div class="hex-core">
             <svg class="rune-ring" viewBox="0 0 100 100" fill="#8fd8ff" font-size="7" font-family="serif" text-anchor="middle" aria-hidden="true"></svg>
-            <img class="crystal" src="assets/nucleo-cristal.svg" alt="" aria-hidden="true">
+            <img class="core-rays" src="assets/raios-dourados.svg" alt="" aria-hidden="true">
+            <img class="crystal" src="assets/cristal-alado.svg" alt="" aria-hidden="true">
             <svg class="cracks" viewBox="0 0 100 100" fill="none" stroke="#eaf8ff" stroke-width="1.7" stroke-linecap="round" style="filter:drop-shadow(0 0 5px rgba(140,220,255,1))" aria-hidden="true"><polyline points="50,50 38,34 40,18 30,6"/><polyline points="50,50 64,38 78,40 92,30"/><polyline points="50,50 60,66 58,84 68,96"/><polyline points="50,50 34,60 18,58 6,68"/><polyline points="50,50 50,30 56,14"/><polyline points="38,34 24,28"/><polyline points="64,38 70,22"/><polyline points="60,66 76,74"/><polyline points="34,60 26,76"/></svg>
             <div class="score" id="score-${i}">${j.pontos}</div>
           </div>
@@ -272,7 +273,7 @@ function render(){
     moldura:card.querySelector(".hex-frame"),
     placa:card.querySelector(".name-plate"),
     nucleo:card.querySelector(".hex-core"),
-    cristal:card.querySelector(".crystal"),
+    cristal:card.querySelector(".crystal"),raiosCore:card.querySelector(".core-rays"),
     anel:card.querySelector(".rune-ring"),
     rachaduras:card.querySelector(".cracks"),
     numero:card.querySelector(".score"),
