@@ -1,5 +1,5 @@
 /* Placar Riftbound — cache offline da máquina hextech */
-const CACHE = "riftbound-placar-v5-cristal-alado";
+const CACHE = "riftbound-placar-v6-a35-fragmentos";
 const ARQUIVOS = [
   "./", "./index.html", "./icon.svg", "./manifest.webmanifest",
   "./assets/hextech.css", "./assets/hextech-fx.js",

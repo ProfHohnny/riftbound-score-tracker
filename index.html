@@ -168,6 +168,7 @@ if(demo){
   S.jogadores[0].dominio="calm"; if(S.jogadores[1]) S.jogadores[1].dominio="fury";
   if(demo==="mesa") S.mesa=true;
   if(demo==="vitoria"){ S.jogadores[0].pontos=8; S.jogadores[1].pontos=5; }
+  if(demo==="vitoria-baixo"){ S.jogadores[0].pontos=5; S.jogadores[1].pontos=8; }
 }
 
 /* ============ render ============ */
@@ -483,6 +484,7 @@ HexFX.init({
 });
 render();
 if(demo==="vitoria") setTimeout(()=>mostrarVitoria(0),500);
+if(demo==="vitoria-baixo") setTimeout(()=>mostrarVitoria(1),500);
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }

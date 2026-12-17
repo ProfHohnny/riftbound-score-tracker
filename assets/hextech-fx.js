@@ -191,7 +191,9 @@ window.HexFX = (() => {
   const CORES=["#dff4ff","#8fd8ff","#2ea8ff","#0b5fd6","#f3d27a","#fff6d8"];
   const cor=()=>CORES[(Math.random()*CORES.length)|0];
   const SPRITES=[1,2,3,4,5,6].map(i=>{
-    const im=new Image();im.src=`assets/fragmento-cristal-${i}.svg`;return im;
+    const im=new Image();im.src=`assets/fragmento-cristal-${i}.svg`;
+    if(im.decode) im.decode().catch(()=>{});
+    return im;
   });
   const sprite=()=>{
     const prontos=SPRITES.filter(im=>im.complete&&im.naturalWidth>0);
@@ -205,7 +207,7 @@ window.HexFX = (() => {
       const a=Math.random()*Math.PI*2,v=vel*(.35+Math.random()*.95);
       nasce({tipo:"faisca",x:c.x+Math.cos(a)*c.raio*.55*espalha,y:c.y+Math.sin(a)*c.raio*.55*espalha,
         vx:Math.cos(a)*v,vy:Math.sin(a)*v-30,arrasto:2.6,grav:120,
-        tam:1.1+Math.random()*2.2,cor:corFixa||cor(),vida:0,max:.35+Math.random()*.55});
+        tam:.8+Math.random()*1.5,cor:corFixa||cor(),vida:0,max:.35+Math.random()*.55});
     }
   }
   function onda(c,corRGB,max,dur=.6,largura=8,atraso=0){
@@ -220,18 +222,26 @@ window.HexFX = (() => {
     }
   }
   function explode(c,escala=1){
+    /* Fragmentos em imagem, maiores e com fisica que os mantem na tela:
+       gravidade baixa + arrasto alto = sobem, giram e descem devagar.
+       Antes grav=860 fazia o lado de baixo sumir pra fora da tela em
+       menos de 1s (o centro ja fica perto da borda inferior). */
     const grandes=Math.round(26*escala),medios=Math.round(16*escala);
     for(let i=0;i<grandes;i++){
-      const a=Math.random()*Math.PI*2,v=140+Math.random()*520;
-      nasce({tipo:"fragmento",img:sprite(),x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-230,
-        arrasto:.5,grav:860,tam:24+Math.random()*34,rot:Math.random()*Math.PI*2,
-        vr:(Math.random()-.5)*7,cor:cor(),vida:0,max:1.5+Math.random()*1.2});
+      const a=Math.random()*Math.PI*2,v=120+Math.random()*380;
+      nasce({tipo:"fragmento",img:sprite(),
+        x:c.x+(Math.random()-.5)*c.raio*.7,y:c.y+(Math.random()-.5)*c.raio*.7,
+        vx:Math.cos(a)*v,vy:Math.sin(a)*v-270,
+        arrasto:.95,grav:340,tam:30+Math.random()*28,rot:Math.random()*Math.PI*2,
+        vr:(Math.random()-.5)*6,cor:cor(),vida:0,max:1.7+Math.random()*1.1});
     }
     for(let i=0;i<medios;i++){
-      const a=Math.random()*Math.PI*2,v=110+Math.random()*600;
-      nasce({tipo:"fragmento",img:sprite(),x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,
-        arrasto:.7,grav:880,tam:12+Math.random()*16,rot:Math.random()*Math.PI*2,
-        vr:(Math.random()-.5)*10,cor:cor(),vida:0,max:1.1+Math.random()*1.1});
+      const a=Math.random()*Math.PI*2,v=90+Math.random()*400;
+      nasce({tipo:"fragmento",img:sprite(),
+        x:c.x+(Math.random()-.5)*c.raio*.7,y:c.y+(Math.random()-.5)*c.raio*.7,
+        vx:Math.cos(a)*v,vy:Math.sin(a)*v-200,
+        arrasto:1.15,grav:380,tam:16+Math.random()*16,rot:Math.random()*Math.PI*2,
+        vr:(Math.random()-.5)*9,cor:cor(),vida:0,max:1.4+Math.random()*1.0});
     }
     faiscas(c,Math.round(110*escala),980,"#dff4ff",.12);
     for(let i=0;i<Math.round(46*escala);i++){
@@ -241,15 +251,15 @@ window.HexFX = (() => {
         cor:Math.random()<.5?"#8fd8ff":"#f3d27a",vida:0,max:1.7+Math.random()*1.7});
     }
     const maior=Math.max(innerWidth,innerHeight);
-    onda(c,"190,232,255",maior*.9,.95,22);
-    onda(c,"243,210,122",maior*.62,.8,14,.12);
-    onda(c,"90,190,255",maior*.44,.7,10,.24);
+    onda(c,"190,232,255",maior*.9,.95,12);
+    onda(c,"243,210,122",maior*.62,.8,8,.12);
+    onda(c,"90,190,255",maior*.44,.7,6,.24);
   }
   function energiaSubindo(c){
     for(let i=0;i<110;i++)
       nasce({tipo:"brasa",x:c.x+(Math.random()-.5)*c.raio*2.7,y:c.y+c.raio*(.4+Math.random()*.95),
         vx:(Math.random()-.5)*40,vy:-(85+Math.random()*200),arrasto:.25,grav:-14,
-        tam:1.5+Math.random()*3.6,cor:Math.random()<.45?"#f3d27a":"#8fd8ff",
+        tam:.9+Math.random()*2.0,cor:Math.random()<.45?"#f3d27a":"#8fd8ff",
         vida:-Math.random()*1.1,max:1.6+Math.random()*1.4});
   }
   function desenhaFx(dt){
@@ -278,7 +288,7 @@ window.HexFX = (() => {
         if(p.rot!==undefined) p.rot+=p.vr*dt;
       }
       p.x+=p.vx*dt;p.y+=p.vy*dt;
-      const alfa=q<.6?1:1-(q-.6)/.4;
+      const alfa=p.tipo==="fragmento"?(q<.75?1:1-(q-.75)/.25):(q<.6?1:1-(q-.6)/.4);
       if(p.tipo==="fragmento"){
         const img=p.img;
         if(img&&img.complete&&img.naturalWidth>0){
@@ -290,6 +300,16 @@ window.HexFX = (() => {
           ctx.drawImage(img,-w/2-p.vx*.014,-h/2-p.vy*.014,w,h);
           ctx.globalAlpha=alfa;ctx.drawImage(img,-w/2,-h/2,w,h);
           ctx.restore();
+        }else{
+          /* fallback: losango de cristal com gradiente (nunca some) */
+          ctx.save();ctx.globalCompositeOperation="source-over";
+          ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=alfa;
+          const g=ctx.createLinearGradient(0,-p.tam/2,0,p.tam/2);
+          g.addColorStop(0,"#eaf8ff");g.addColorStop(.5,"#2ea8ff");g.addColorStop(1,"#0b5fd6");
+          ctx.fillStyle=g;ctx.shadowColor="rgba(70,190,255,.9)";ctx.shadowBlur=p.tam*.4;
+          ctx.beginPath();ctx.moveTo(0,-p.tam/2);ctx.lineTo(p.tam*.32,0);
+          ctx.lineTo(0,p.tam/2);ctx.lineTo(-p.tam*.32,0);ctx.closePath();ctx.fill();
+          ctx.restore();
         }
       }else if(p.tipo==="poeira"){
         const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.tam);
@@ -297,7 +317,7 @@ window.HexFX = (() => {
         ctx.globalAlpha=alfa*.15;ctx.fillStyle=g;
         ctx.beginPath();ctx.arc(p.x,p.y,p.tam,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
       }else{
-        const estica=p.tipo==="faisca"?.028:.02;
+        const estica=p.tipo==="faisca"?.02:.012;
         ctx.strokeStyle=p.cor;ctx.globalAlpha=alfa;ctx.lineWidth=p.tam;
         ctx.beginPath();ctx.moveTo(p.x-p.vx*estica,p.y-p.vy*estica);ctx.lineTo(p.x,p.y);ctx.stroke();
         ctx.globalAlpha=1;

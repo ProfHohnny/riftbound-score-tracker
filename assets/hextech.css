@@ -391,3 +391,38 @@ body.final-active .dica{opacity:0}
 @media(max-height:560px){.hex-core{width:min(80cqw,380px,92cqh)}}
 .beam{opacity:var(--beam-opacity,1)}
 body.final-active .beam{pointer-events:none}
+
+/* =====================================================================
+   Galaxy A35 5G (17/12/2026): tela 6.6" 1080x2340, viewport CSS
+   ~360x780 (PWA/tela cheia) e ~360x700 com a barra do navegador.
+   Composicao aprovada cabendo sem corte/sobreposicao/scroll:
+   safe-areas, chips sem texto cortado, cristal maior na altura do A35.
+   ===================================================================== */
+@media(max-width:430px){
+  body{height:100dvh}
+  main{padding:env(safe-area-inset-top) env(safe-area-inset-right)
+       env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  header{padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
+  .float-btn{width:40px;height:40px}
+  #btnUndoFloat{width:38px;height:38px;left:8px;
+    bottom:calc(8px + env(safe-area-inset-bottom))}
+  .timer-float{right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}
+  .beam{height:clamp(84px,13dvh,104px)}
+  .beam .chips{padding:0 14px;gap:6px}
+  .beam .chip{font-size:10.5px;letter-spacing:.05em;padding:12px 2px}
+  .dica{bottom:calc(12px + env(safe-area-inset-bottom));font-size:10px}
+}
+@media(max-width:430px) and (min-height:700px){
+  .hex-core{width:min(90cqw,400px,104cqh)}
+  .name-plate{width:min(84cqw,440px,calc(29cqh*3.86))}
+  .score{font-size:min(27cqh,104px)}
+  .arena.n3 .beam,.arena.n4 .beam{height:clamp(76px,11dvh,92px)}
+  .arena.n3 .hex-core{width:min(78cqw,320px,92cqh)}
+  .arena.n4 .hex-core{width:min(96cqw,300px,92cqh)}
+  .arena.n4 .score{font-size:min(21cqh,72px)}
+}
+
+/* Canvas de efeitos: tamanho CSS = viewport (o backing store e em
+   device pixels). Sem isto, em DPR>1 (A35 ~3) o canvas vira 2-3x a
+   tela e a explosao do lado de baixo cai fora da area visivel. */
+#fx{width:100%;height:100%}

@@ -139,3 +139,8 @@ cristal com asas recortado com efeitos, bem parecido com o do LoL.
   --beam-opacity não era aplicada no elemento novo).
 - Cache do PWA: v5-cristal-alado. Testado em 360×640, 360×700,
   390×844 e desktop, 4 modos, pontuando dos dois lados até a vitória.
+
+## Correção A35 + fragmentos (17/12/2026)
+- Galaxy A35 5G: viewport CSS ~360x780 (1080x2340); media queries <=430px com safe-areas, chips sem texto cortado e cristal maior na faixa de altura do aparelho; testado 360x780, 360x700 (barra do navegador), 360x640, 390x844 e desktop, 4 modos sem scroll/sobreposição.
+- Bug dos estilhaços no lado vermelho (baixo): o canvas #fx não tinha tamanho CSS, então em DPR>1 ele virava 2-3x a tela e a explosão da metade inferior caía fora da área visível (a de cima aparecia deslocada). Correção: `#fx{width:100%;height:100%}`.
+- Fragmentos: física refeita (gravidade 340/380 + arrasto alto, sobem e descem devagar), maiores, sprites com width/height corretos (não achatam), preload/decode e fallback em losango se o sprite não carregar. Cache PWA v6.
