@@ -13,63 +13,60 @@
 <body>
 
 <header>
-  <div class="brand">
-    <img src="assets/nucleo-cristal.svg" alt="" aria-hidden="true">
-    <div>
-      <h1>RIFTBOUND</h1>
-      <small>Placar de pontos</small>
-    </div>
-  </div>
-  <nav class="modes" id="modes" aria-label="Modo de jogo"></nav>
-  <div class="top-actions">
-    <button class="icon-btn" id="btnMesa" title="Modo mesa: jogador de cima de frente pra você" aria-label="Modo mesa frente a frente">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg>
-    </button>
-    <button class="icon-btn on" id="btnSom" title="Som ligado/desligado" aria-label="Som">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
-    </button>
-    <button class="icon-btn" id="btnFull" title="Tela cheia" aria-label="Tela cheia">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-    </button>
-    <button class="icon-btn" id="btnHist" title="Histórico de pontos" aria-label="Histórico">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-    </button>
-  </div>
+  <button class="icon-btn float-btn" id="btnHist" title="Menu: modos, cronômetro, histórico e partida" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+  <button class="icon-btn float-btn on" id="btnSom" title="Som ligado/desligado" aria-label="Som">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+  </button>
 </header>
 
 <main>
-  <div class="meta-line"><span class="rule"></span><span id="metaText"></span><span class="rule"></span></div>
   <section class="arena n2" id="arena" aria-label="Placar"></section>
 </main>
+<button class="icon-btn float-btn" id="btnUndoFloat" title="Desfazer último ponto" aria-label="Desfazer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+</button>
+<div class="timer-float" id="timerFloat" aria-hidden="true">00:00</div>
 
-<footer>
-  <button class="foot-btn" id="btnUndo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
-    Desfazer
-  </button>
-  <button class="foot-btn" id="btnFirst">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
-    Quem começa?
-  </button>
-  <div style="display:flex;align-items:center;gap:4px">
+
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu do placar">
+  <h3>RIFTBOUND · PLACAR</h3>
+  <div class="meta-line"><span id="metaText"></span></div>
+  <nav class="modes" id="modes" aria-label="Modo de jogo"></nav>
+  <div class="panel-actions">
+    <button class="foot-btn" id="btnMesa" title="Modo mesa: jogador de cima de frente pra você">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg>
+      Modo mesa
+    </button>
+    <button class="foot-btn" id="btnFull" title="Tela cheia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      Tela cheia
+    </button>
+    <button class="foot-btn" id="btnFirst">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+      Quem começa?
+    </button>
     <button class="foot-btn" id="btnTimer" aria-label="Iniciar ou pausar cronômetro">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg>
       <span class="timer" id="timerText">00:00</span>
     </button>
+    <button class="foot-btn" id="btnUndo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+      Desfazer
+    </button>
+    <button class="foot-btn" id="btnReset">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>
+      Zerar pontos
+    </button>
+    <button class="foot-btn" id="btnNewMatch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4m0 1h12l-2.5 3.5L17 12H5"/></svg>
+      Nova partida
+    </button>
   </div>
-  <button class="foot-btn" id="btnReset">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>
-    Zerar pontos
-  </button>
-  <button class="foot-btn" id="btnNewMatch">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4m0 1h12l-2.5 3.5L17 12H5"/></svg>
-    Nova partida
-  </button>
-  <div class="hint">Teclas <b>1–4</b> somam ponto · <b>Shift+1–4</b> tira · <b>U</b> desfaz · toque no nome pra editar</div>
-</footer>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Histórico de pontos">
+  <div class="hint">Toque na metade direita pra pontuar · esquerda tira · chips armam o tipo do ponto · toque no domínio pra trocar · toque no nome pra editar</div>
   <h3>HISTÓRICO</h3>
   <div class="hist" id="histList"></div>
   <button class="btn-ghost" id="btnCloseHist">Fechar</button>
@@ -177,7 +174,7 @@ if(demo){
 function renderModes(){
   $("modes").innerHTML = Object.entries(MODES).map(([id,m]) =>
     `<button class="mode-btn ${S.modo===id?"active":""}" data-modo="${id}">${m.rotulo}</button>`).join("");
-  $("modes").querySelectorAll("[data-modo]").forEach(b => b.onclick = () => trocarModo(b.dataset.modo));
+  $("modes").querySelectorAll("[data-modo]").forEach(b => b.onclick = () => { trocarModo(b.dataset.modo); abrirHist(false); });
 }
 function render(){
   renderModes();
@@ -187,29 +184,23 @@ function render(){
   $("btnSom").classList.toggle("on", S.som);
   arena.className = "arena n" + S.jogadores.length;
   const maior = Math.max(...S.jogadores.map(j=>j.pontos));
-  arena.innerHTML = S.jogadores.map((j,i)=>{
+  const cartas = S.jogadores.map((j,i)=>{
     const d = DOMAINS.find(x=>x.id===j.dominio) || DOMAINS[0];
     const mp = j.pontos === meta()-1;
     const escalaNome = j.nome.length>17 ? .68 : j.nome.length>13 ? .82 : 1;
     const pips = Array.from({length:meta()},(_,k)=>
       `<span class="seg ${k<j.pontos?"on":""} ${k===j.pontos?"next":""}"></span>`).join("");
     return `<article class="player ${j.pontos===maior&&maior>0?"leader":""} ${mp?"match-point":""}" data-i="${i}"
-        style="--c:${d.c};--c2:${d.c2};--name-scale:${escalaNome}">
+        style="--c:${d.c};--c2:${d.c2};--name-scale:${escalaNome}" aria-label="${escapeHtml(j.nome)}: ${j.pontos} pontos">
       <img class="hex-frame" src="assets/moldura-placas.svg" alt="" aria-hidden="true">
-      <div class="mp-tag">MATCH POINT</div>
+      <div class="p-wins" title="Partidas vencidas">${"♛".repeat(Math.min(j.vitorias,9))}${j.vitorias>9?" ×"+j.vitorias:""}</div>
       <div class="hex-content">
         <div class="name-plate">
           <img src="assets/placa-nome.svg" alt="" aria-hidden="true">
           <div class="name-text">
             <input class="p-name" value="${escapeHtml(j.nome)}" maxlength="24" aria-label="Nome" data-nome="${i}">
-            <div class="domain-label">${d.nome}</div>
+            <button class="domain-label" data-domcycle="${i}" title="Toque pra trocar o domínio" aria-label="Domínio ${d.nome}, toque pra trocar">${d.nome}</button>
           </div>
-        </div>
-        <div class="p-wins" title="Partidas vencidas">${"♛".repeat(Math.min(j.vitorias,9))}${j.vitorias>9?" ×"+j.vitorias:""}</div>
-        <div class="domains" role="group" aria-label="Domínio">
-          ${DOMAINS.map(x=>`<button class="domain-dot ${x.id===j.dominio?"sel":""}" data-dom="${i}:${x.id}"
-            title="${x.nome}" aria-label="Domínio ${x.nome}"
-            style="background:radial-gradient(circle at 35% 30%, ${x.c2}, ${x.c} 70%); color:${x.c}"></button>`).join("")}
         </div>
         <div class="score-wrap">
           <div class="hex-core">
@@ -220,14 +211,9 @@ function render(){
           </div>
         </div>
         <div class="barra" aria-hidden="true">${pips}</div>
-        <div class="p-actions">
-          <button class="btn minus" data-menos="${i}" aria-label="Tirar ponto de ${escapeHtml(j.nome)}">−</button>
-          <button class="btn plus" data-mais="${i}">+1 PONTO</button>
-        </div>
-        <div class="chips">
-          ${TIPOS.map(t=>`<button class="chip" data-tipo="${i}:${t.id}">${ICONS[t.id]}${t.rotulo}</button>`).join("")}
-        </div>
+        <div class="mp-tag">MATCH POINT</div>
       </div>
+      <div class="dica" aria-hidden="true">Toque p/ pontuar</div>
       <div class="hex-veil" aria-hidden="true"></div>
       <div class="hex-final" aria-hidden="true">
         <img class="rays" src="assets/raios-dourados.svg" alt="">
@@ -236,23 +222,50 @@ function render(){
         <svg class="ornament" viewBox="0 0 320 16" fill="none" aria-hidden="true"><line x1="0" y1="8" x2="138" y2="8" stroke="#c8aa6e" stroke-width="1.6"/><line x1="182" y1="8" x2="320" y2="8" stroke="#c8aa6e" stroke-width="1.6"/><rect x="150" y="-2" width="20" height="20" transform="rotate(45 160 8)" fill="none" stroke="#f3d27a" stroke-width="2"/><rect x="155" y="3" width="10" height="10" transform="rotate(45 160 8)" fill="#f3d27a"/></svg>
       </div>
     </article>`;
-  }).join("");
-
-  arena.querySelectorAll("[data-mais]").forEach(b=>b.onclick=()=>pontuar(+b.dataset.mais,"ponto"));
-  arena.querySelectorAll("[data-menos]").forEach(b=>b.onclick=()=>tirar(+b.dataset.menos));
-  arena.querySelectorAll("[data-tipo]").forEach(b=>b.onclick=()=>{
-    const [i,tipo]=b.dataset.tipo.split(":"); pontuar(+i,tipo);
   });
-  arena.querySelectorAll("[data-dom]").forEach(b=>b.onclick=()=>{
-    const [i,dom]=b.dataset.dom.split(":");
+  const viga = `<div class="beam">
+      <img src="assets/viga-central.svg" alt="" aria-hidden="true">
+      <div class="chips" role="group" aria-label="Tipo do ponto">
+        ${TIPOS.map(t=>`<button class="chip ${tipoArmado===t.id?"armado":""}" data-chip="${t.id}" aria-pressed="${tipoArmado===t.id}">${t.rotulo}</button>`).join("")}
+      </div>
+    </div>`;
+  if(cartas.length===2) cartas.splice(1,0,viga); else cartas.push(viga);
+  arena.innerHTML = cartas.join("");
+
+  arena.querySelectorAll(".player").forEach(card=>{
+    card.addEventListener("click",e=>{
+      if(e.target.closest("input,button")) return;
+      const i=+card.dataset.i;
+      const r=card.getBoundingClientRect();
+      let direita=e.clientX>r.left+r.width/2;
+      if(S.mesa && S.jogadores.length===2 && i===0) direita=!direita;
+      if(direita) pontuar(i,tipoArmado); else tirar(i);
+    });
+  });
+  arena.querySelectorAll("[data-chip]").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    tipoArmado=b.dataset.chip;
+    arena.querySelectorAll("[data-chip]").forEach(x=>{
+      x.classList.toggle("armado",x.dataset.chip===tipoArmado);
+      x.setAttribute("aria-pressed",x.dataset.chip===tipoArmado);
+    });
+    HexFX.audioChip?.(tipoArmado);
+  });
+  arena.querySelectorAll("[data-domcycle]").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
     if(HexFX.isFinalActive()) return;
-    S.jogadores[+i].dominio=dom; save(); render();
+    const i=+b.dataset.domcycle;
+    const atual=DOMAINS.findIndex(x=>x.id===S.jogadores[i].dominio);
+    S.jogadores[i].dominio=DOMAINS[(atual+1)%DOMAINS.length].id;
+    save(); render();
   });
   arena.querySelectorAll("[data-nome]").forEach(inp=>{
+    inp.addEventListener("click",e=>e.stopPropagation());
     inp.onchange=()=>{ S.jogadores[+inp.dataset.nome].nome = inp.value.trim() || MODES[S.modo].nomes[+inp.dataset.nome]; save(); renderHist(); };
     inp.onkeydown=e=>{ if(e.key==="Enter") inp.blur(); };
   });
   $("btnUndo").disabled = !S.historico.length;
+  $("btnUndoFloat").disabled = !S.historico.length;
   HexFX.bind([...arena.querySelectorAll(".player")].map(card=>({
     card,
     conteudo:card.querySelector(".hex-content"),
@@ -272,7 +285,7 @@ function render(){
     emblema:card.querySelector(".emblem"),
     letreiro:card.querySelector(".sign"),
     ornamento:card.querySelector(".ornament"),
-    chips:[...card.querySelectorAll("[data-tipo]")].map(el=>({el,tipo:el.dataset.tipo.split(":")[1]}))
+    chips:[...arena.querySelectorAll("[data-chip]")].map(el=>({el,tipo:el.dataset.chip}))
   })), S.jogadores.map(j=>j.pontos), meta());
   renderHist();
 }
@@ -296,6 +309,7 @@ function renderHist(){
 
 /* ============ ações ============ */
 let pendenteFinal = null;
+let tipoArmado = "conquistar";
 function pontuar(i, tipo){
   if(HexFX.isFinalActive()){ toast("Partida encerrada — revanche ou desfazer"); return; }
   const j = S.jogadores[i];
@@ -384,10 +398,11 @@ function trocarModo(modo){
 /* ============ cronômetro ============ */
 let timerSeg=0, timerId=null;
 function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
-function resetTimer(){ clearInterval(timerId); timerId=null; timerSeg=0; $("timerText").textContent="00:00"; }
+function pintaTimer(){ $("timerText").textContent=fmt(timerSeg); const f=$("timerFloat"); f.textContent=fmt(timerSeg); f.classList.toggle("show",timerSeg>0||!!timerId); }
+function resetTimer(){ clearInterval(timerId); timerId=null; timerSeg=0; pintaTimer(); }
 $("btnTimer").onclick=()=>{
-  if(timerId){ clearInterval(timerId); timerId=null; toast("Cronômetro pausado em "+fmt(timerSeg)); }
-  else{ timerId=setInterval(()=>{ timerSeg++; $("timerText").textContent=fmt(timerSeg); },1000); }
+  if(timerId){ clearInterval(timerId); timerId=null; pintaTimer(); toast("Cronômetro pausado em "+fmt(timerSeg)); }
+  else{ timerId=setInterval(()=>{ timerSeg++; pintaTimer(); },1000); pintaTimer(); }
 };
 
 /* ============ botões gerais ============ */
@@ -397,6 +412,7 @@ function toast(msg){
   clearTimeout(toastId); toastId=setTimeout(()=>t.classList.remove("show"),2600);
 }
 $("btnUndo").onclick=desfazer;
+$("btnUndoFloat").onclick=desfazer;
 $("btnReset").onclick=()=>novaPartida(false);
 $("btnNewMatch").onclick=()=>novaPartida(true);
 $("btnWinNew").onclick=()=>novaPartida(true);
@@ -414,7 +430,7 @@ $("btnFinalNo").onclick=()=>{
   pendenteFinal=null;
 };
 $("btnMesa").onclick=()=>{
-  S.mesa=!S.mesa; save(); render();
+  S.mesa=!S.mesa; save(); render(); abrirHist(false);
   toast(S.mesa && S.jogadores.length===2 ? "Modo mesa: oponente de frente pra você" :
         S.mesa ? "Modo mesa vale no 1v1 e no 2v2" : "Modo mesa desligado");
 };

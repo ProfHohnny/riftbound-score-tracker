@@ -74,6 +74,12 @@ window.HexFX = (() => {
     return {
       garante,
       teste(){ if(garante()) tom({tipo:"triangle",de:659,dur:.28,vol:.16}); },
+      chip(tipo){
+        if(!garante()) return;
+        if(tipo==="conquistar"){ tom({de:196,dur:.22,vol:.22}); tom({tipo:"triangle",de:392,dur:.18,vol:.12}); }
+        else if(tipo==="manter"){ tom({tipo:"sine",de:880,dur:.3,vol:.14}); tom({tipo:"sine",de:1320,dur:.24,vol:.07}); }
+        else { [1047,1319,1568].forEach((f,i)=>tom({tipo:"triangle",de:f,dur:.16,vol:.1,quando:i*.05})); }
+      },
       tick(n=0){ if(garante()) tom({tipo:"triangle",de:660+(n%4)*60,dur:.12,vol:.05}); },
       primeiro(){ if(garante()) tom({de:1047,dur:.45,vol:.13}); },
       tirar(){ if(garante()) tom({tipo:"triangle",de:220,ate:146,dur:.25,vol:.12}); },
@@ -346,7 +352,7 @@ window.HexFX = (() => {
     els.anel.style.opacity=.5+pulso*.45+st.brilho.x*.3;
     st.mpOp=lerp(st.mpOp,st.match?1:0,1-Math.exp(-10*dt));
     els.matchEl.style.opacity=st.mpOp;
-    els.matchEl.style.transform=`rotate(38deg) scale(${(.7+.3*easeOutCubic(st.mpOp))*(1+pulso*.07)})`;
+    els.matchEl.style.transform=`scale(${(.7+.3*easeOutCubic(st.mpOp))*(1+pulso*.07)})`;
     st.pips.forEach((pip,i)=>{
       pip.esc.passo(dt);pip.rot.passo(dt);
       const el=els.pips[i];if(el) el.style.transform=`rotate(${45+pip.rot.x}deg) scale(${pip.esc.x})`;
@@ -629,6 +635,7 @@ window.HexFX = (() => {
     init,bind,pontuou,primeiro,final,cancelarFinal,
     isFinalActive:()=>finalActive,
     audioTeste:()=>AudioFX.teste(),
+    audioChip:(tipo)=>AudioFX.chip(tipo),
     audioPrimeiro:()=>AudioFX.primeiro(),
     reduzido
   };
